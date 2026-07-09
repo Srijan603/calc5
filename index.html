@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        button{
+            cursor: pointer;
+            transition: all 0.2s smooth;
+        }
+        body{
+            transition: all 0.2s ease;
+        }
+        .resultDisplay{
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+
+        }
+
+        .allButtons{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .btn{
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            margin: 3px;
+            border-radius: 7px;
+            border: none;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.427);
+            background-color: #3A506B;
+            color: white;
+        }
+
+        .btn:hover{
+            background-color: #516782;
+          
+         transform: scale(1.05);
+        }
+
+        .btn:active{
+        transform: scale(0.95);
+      }
+        .display{
+            width: 220px;
+            font-size: 20px;
+            text-align: right;
+            padding: 5px;
+            padding-right: 10px;
+            border-radius: 5px;
+            border: none;
+            background-color: #0a132d;
+            box-shadow: 0px 4px 6px rgba(21, 14, 45, 0.427);
+            color: white;
+            overflow-wrap: break-word; 
+            word-break: break-all;
+            
+            /* Optional: Allows the display box to grow vertically if needed */
+            height: auto; 
+            min-height: 40px;
+        }
+
+        .display::placeholder{
+            color: white;
+        }
+
+        .calculator{
+            background-color: #1C2541;
+            padding: 20px;
+            border-radius: 10px;
+            width: 250px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.427), 0px 8px 20px rgba(0, 0, 0, 0.427);
+
+        }
+        
+        body{
+            background-color: #0B132B;
+            padding: 50px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .clear{
+            background-color: #FF4C29;
+        }
+        .clear:hover{
+            background-color: #bb2b0b;
+        }
+        .operation{
+            background-color: #345079;
+        }
+        .operation:hover{
+            background-color: #4A6FA5;
+        }
+
+        .pinkMode{
+            position: absolute;
+            top: 20px;
+            right: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 30px;
+            border: 2px solid #a5a3a4dd;
+            background-color: transparent;
+            color: white;
+            transition : 0.3s ease;
+        }
+
+        body.pink{
+            background-color: #FFF0F5;
+        }
+
+        .calculator.pink{
+            background-color: #FFC0CB;
+        }
+        .calculator.pink .btn{
+            background-color: white;
+            color: #FF69B4;
+        }
+        .calculator.pink .btn:hover{
+            background-color: #FFB6C1;
+            color: white;
+        }
+        .calculator.pink .display{
+            background-color: #FAFAFA;
+            color: #4A4A4A ;
+        }
+        .calculator.pink .display::placeholder{
+            color: rgb(63, 58, 58);
+        }
+
+        body.pink .pinkMode{
+            background-color: transparent;
+            border: 2px solid #e07baedd;
+            padding: 10px 20px;
+            color: rgb(70, 65, 65);
+        }
+
+        .calculator.pink .clear{
+            background-color: #afccea;
+            color: #ffffff;
+        }
+
+        .calculator.pink .clear:hover{
+            background-color: #7cabd1;
+            color: #ffffff;
+        }
+
+        .calculator.pink .operation{
+            background-color: #f7a1c4;
+            color: #ffffff;
+        }
+
+        .calculator.pink .operation:hover{
+            background-color: #e07baedd;
+            color: #ffffff;
+        }
+
+
+        @media(max-width: 400px){
+            .calculator{
+                width: 240px;
+            }
+            .btn{
+                width: 48px;
+                height: 48px;
+                font-size: 18px;
+            }
+            .display{
+                width: 190px;
+                height: 44px;
+                font-size: 18px;
+            }
+            body{
+                padding: 8px;
+            }
+
+            .pinkMode{
+                padding: 5px 8px;
+                font-size: 14px;
+                position: absolute;
+                top: 280px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="pinkMode" onclick="togglePink()">Pink</button>
+  <div class="calculator">
+      <div class = "resultDisplay">
+        <input class="display" readonly placeholder="0">
+       </div>
+
+    
+     <div class="allButtons">
+
+        <div class="buttons123">
+        <button class="btn" onclick="addToDisplay('1')">1</button>
+        <button class="btn" onclick="addToDisplay('2')">2</button>
+        <button class="btn" onclick="addToDisplay('3')">3</button>
+        <button class="btn operation" onclick="addToDisplay('+')">+</button>
+     </div>
+
+      <div class="buttons456">
+        <button class="btn" onclick="addToDisplay('4')">4</button>
+        <button class="btn" onclick="addToDisplay('5')">5</button>
+        <button class="btn" onclick="addToDisplay('6')">6</button>
+        <button class="btn operation" onclick="addToDisplay('-')">-</button>
+     </div>
+
+     <div class="buttons789">
+        <button class="btn" onclick="addToDisplay('7')">7</button>
+        <button class="btn" onclick="addToDisplay('8')">8</button>
+        <button class="btn" onclick="addToDisplay('9')">9</button>
+        <button class="btn operation" onclick="addToDisplay('*')">&#215;</button>
+     </div>
+
+     <div class="buttons0">
+
+        <button class="btn clear" onclick="clearDisplay()">C</button>
+
+        <button class="btn" onclick="addToDisplay('0')">0</button>
+        <button class="btn" onclick="addToDisplay('.')">.</button>
+        <button class="btn operation" onclick="calculate()">=</button>
+      </div>
+     </div>
+    </div>
+   
+   
+    
+    
+
+   
+
+    
+    
+    
+    <script> 
+      const display = document.querySelector(".display");
+        function addToDisplay(value){
+         display.value += value;
+        }
+
+        function clearDisplay(){
+            display.value = "";
+       }
+
+      
+       function calculate(){
+         display.value = eval(display.value);
+
+        }
+       
+        function togglePink(){
+            const calculator = document.querySelector(".calculator");
+            const body = document.querySelector("body");
+           body.classList.toggle("pink");
+           calculator.classList.toggle("pink");
+
+           if(body.classList.contains("pink")){
+            document.querySelector(".pinkMode").textContent = "Normal";
+           } else {
+            document.querySelector(".pinkMode").textContent = "Pink";
+           }
+        }
+
+    </script>
+</body>
+</html>
